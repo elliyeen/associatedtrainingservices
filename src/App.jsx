@@ -5,6 +5,123 @@ import About from './About';
 import Privacy from './Privacy';
 import Terms from './Terms';
 import Accessibility from './Accessibility';
+import { useSEO } from './useSEO';
+
+const HOME_SCHEMA = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'FAQPage',
+      mainEntity: [
+        {
+          '@type': 'Question',
+          name: 'Is Associated Training Services approved for GI Bill benefits?',
+          acceptedAnswer: {
+            '@type': 'Answer',
+            text: 'Yes. Associated Training Services is approved for GI Bill® education benefits including Chapters 30, 31, 33, and 35. ATS handles all benefits paperwork and provides free on-campus housing for veteran students.',
+          },
+        },
+        {
+          '@type': 'Question',
+          name: 'How long does heavy equipment operator training take?',
+          acceptedAnswer: {
+            '@type': 'Answer',
+            text: 'Heavy equipment operator programs at ATS run 3 to 6 weeks. Crane operator (NCCCO) programs run 4 to 8 weeks. Class-A CDL truck driving takes 4 weeks. All programs include lifetime job placement support.',
+          },
+        },
+        {
+          '@type': 'Question',
+          name: 'What certifications can I earn at ATS?',
+          acceptedAnswer: {
+            '@type': 'Answer',
+            text: 'ATS offers training for NCCCO crane operator certification, Class-A CDL licensure for commercial truck drivers, and heavy equipment operator certification covering bulldozers, excavators, scrapers, and dump trucks.',
+          },
+        },
+        {
+          '@type': 'Question',
+          name: 'Does ATS offer job placement assistance?',
+          acceptedAnswer: {
+            '@type': 'Answer',
+            text: 'Yes. Every ATS graduate receives lifetime job placement support, including direct employer referrals, resume assistance, and industry connections nationwide.',
+          },
+        },
+        {
+          '@type': 'Question',
+          name: 'Where is Associated Training Services located?',
+          acceptedAnswer: {
+            '@type': 'Answer',
+            text: 'Associated Training Services is located at 7132 Elder Lane, Sun Prairie, Wisconsin 53590. The school has operated at this location since the 1960s on an 80-acre training facility.',
+          },
+        },
+        {
+          '@type': 'Question',
+          name: 'How long has ATS been in business?',
+          acceptedAnswer: {
+            '@type': 'Answer',
+            text: 'Associated Training Services has been training heavy equipment operators since 1959 — over 65 years. The school is family owned and operated and has trained more than 2,000 veterans.',
+          },
+        },
+        {
+          '@type': 'Question',
+          name: 'What salary can I expect as a heavy equipment operator?',
+          acceptedAnswer: {
+            '@type': 'Answer',
+            text: 'Heavy equipment operators typically earn $55,000–$78,000 per year. Crane operators earn $62,000–$85,000. CDL truck drivers earn $50,000–$70,000. Salaries vary by employer, location, and experience.',
+          },
+        },
+      ],
+    },
+    {
+      '@type': 'ItemList',
+      name: 'ATS Training Programs',
+      description: 'Vocational training programs at Associated Training Services',
+      itemListElement: [
+        {
+          '@type': 'ListItem',
+          position: 1,
+          item: {
+            '@type': 'Course',
+            name: 'Heavy Equipment Operator Training',
+            description: 'Bulldozers, excavators, scrapers, dump trucks. Direct access to construction sites nationwide.',
+            provider: { '@type': 'VocationalSchool', name: 'Associated Training Services', url: 'https://www.operator-school.com' },
+            timeRequired: 'P3W',
+            occupationalCredentialAwarded: 'Heavy Equipment Operator Certification',
+            financialAidEligible: 'GI Bill Chapters 30, 31, 33, 35',
+            offers: { '@type': 'Offer', category: 'Tuition', url: 'https://www.operator-school.com/#enroll' },
+          },
+        },
+        {
+          '@type': 'ListItem',
+          position: 2,
+          item: {
+            '@type': 'Course',
+            name: 'Crane Operator Training (NCCCO)',
+            description: 'NCCCO certification prep. Mobile and tower cranes. Intensive hands-on operating time.',
+            provider: { '@type': 'VocationalSchool', name: 'Associated Training Services', url: 'https://www.operator-school.com' },
+            timeRequired: 'P4W',
+            occupationalCredentialAwarded: 'NCCCO Crane Operator Certification',
+            financialAidEligible: 'GI Bill Chapters 30, 31, 33, 35',
+            offers: { '@type': 'Offer', category: 'Tuition', url: 'https://www.operator-school.com/#enroll' },
+          },
+        },
+        {
+          '@type': 'ListItem',
+          position: 3,
+          item: {
+            '@type': 'Course',
+            name: 'Class-A CDL Truck Driving',
+            description: "Earn your commercial driver's license. Pairs perfectly with heavy equipment certification.",
+            provider: { '@type': 'VocationalSchool', name: 'Associated Training Services', url: 'https://www.operator-school.com' },
+            timeRequired: 'P4W',
+            occupationalCredentialAwarded: 'Class-A Commercial Driver\'s License (CDL)',
+            financialAidEligible: 'GI Bill Chapters 30, 31, 33, 35',
+            offers: { '@type': 'Offer', category: 'Tuition', url: 'https://www.operator-school.com/#enroll' },
+          },
+        },
+      ],
+    },
+  ],
+};
 
 /* ─── Design tokens ──────────────────────────────────────────── */
 const T = {
@@ -105,6 +222,12 @@ export default function App() {
   };
 
   const nav = (p) => setPage(p);
+
+  useSEO({
+    title: 'Associated Training Services — Heavy Equipment, Crane & CDL Training',
+    description: 'Hands-on heavy equipment, crane operator, and CDL training since 1959. GI Bill® approved. Lifetime job placement support. Sun Prairie, WI. Call (800) 383-7364.',
+    schema: HOME_SCHEMA,
+  });
 
   if (page === 'hiring')        return <Hiring        onBack={() => setPage('home')} onNavigate={nav} />;
   if (page === 'onboard')       return <Onboard       onBack={() => setPage('home')} onNavigate={nav} />;

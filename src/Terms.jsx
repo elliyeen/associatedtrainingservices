@@ -1,4 +1,5 @@
 import React from 'react';
+import { useSEO } from './useSEO';
 
 const T = {
   bg:      '#FAFAF8',
@@ -92,6 +93,12 @@ const SECTIONS = [
 ];
 
 export default function Terms({ onBack, onNavigate }) {
+  useSEO({
+    title: 'Terms of Service — Associated Training Services',
+    description: 'Terms of Service for Associated Training Services. Enrollment terms, tuition, refund policy, and GI Bill conditions.',
+    noindex: true,
+  });
+
   return (
     <div style={{ minHeight: '100vh', background: T.bg, color: T.dark }}>
       <style>{`

@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from 'react';
+import { useSEO } from './useSEO';
 
 const T = {
   bg:      '#FAFAFA',
@@ -50,6 +51,25 @@ export default function Hiring({ onBack, onNavigate }) {
   const [submitted, setSubmitted] = useState(false);
 
   useReveal();
+
+  useSEO({
+    title: 'Hire Equipment Operators — ATS Job Placement & Instructor Careers',
+    description: 'Hire certified heavy equipment operators, crane operators, and CDL drivers from ATS. Lifetime placement support. Also hiring experienced instructors — apply online.',
+    schema: {
+      '@context': 'https://schema.org',
+      '@type': 'WebPage',
+      '@id': 'https://www.operator-school.com/#hiring',
+      name: 'Hire Operators & Instructor Careers — Associated Training Services',
+      description: 'Connect with certified ATS graduates for heavy equipment, crane, and CDL roles. ATS also accepts applications from experienced equipment operators interested in teaching.',
+      breadcrumb: {
+        '@type': 'BreadcrumbList',
+        itemListElement: [
+          { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://www.operator-school.com/' },
+          { '@type': 'ListItem', position: 2, name: 'Hire Instructors' },
+        ],
+      },
+    },
+  });
 
   const handleChange = (e) => setForm({ ...form, [e.target.name]: e.target.value });
   const handleSubmit = (e) => { e.preventDefault(); setSubmitted(true); };

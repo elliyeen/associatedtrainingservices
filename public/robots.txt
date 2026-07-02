@@ -1,0 +1,8 @@
+User-agent: *
+Allow: /
+
+# Block enrollment and hiring flows from indexing (they are app state, not indexable pages)
+Disallow: /#onboard
+Disallow: /#hiring
+
+Sitemap: https://www.operator-school.com/sitemap.xml

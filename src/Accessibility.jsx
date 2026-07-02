@@ -1,4 +1,5 @@
 import React from 'react';
+import { useSEO } from './useSEO';
 
 const T = {
   bg:      '#FAFAF8',
@@ -65,6 +66,12 @@ const SECTIONS = [
 ];
 
 export default function Accessibility({ onBack, onNavigate }) {
+  useSEO({
+    title: 'Accessibility Statement — Associated Training Services',
+    description: 'Accessibility Statement for Associated Training Services. WCAG 2.1 AA commitment, assistive technology support, and accommodation contact information.',
+    noindex: true,
+  });
+
   return (
     <div style={{ minHeight: '100vh', background: T.bg, color: T.dark }}>
       <style>{`

@@ -1,4 +1,5 @@
 import React from 'react';
+import { useSEO } from './useSEO';
 
 const T = {
   bg:      '#FAFAF8',
@@ -76,6 +77,12 @@ const SECTIONS = [
 ];
 
 export default function Privacy({ onBack, onNavigate }) {
+  useSEO({
+    title: 'Privacy Policy — Associated Training Services',
+    description: 'Privacy Policy for Associated Training Services. How we collect, use, and protect your information.',
+    noindex: true,
+  });
+
   return (
     <div style={{ minHeight: '100vh', background: T.bg, color: T.dark }}>
       <style>{`

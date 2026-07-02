@@ -1,4 +1,5 @@
 import React, { useState, useEffect, useRef, useCallback } from 'react';
+import { useSEO } from './useSEO';
 
 /* ─── Fonts ──────────────────────────────────────────────────────────────────
    Noto Sans 300/400/700/800 → all type
@@ -709,6 +710,25 @@ export default function Onboard({ onBack, onNavigate }) {
   const [contact, setContact]   = useState(null);
 
   useAbandonDetection({ contact, step, program, userType });
+
+  useSEO({
+    title: 'Start Enrollment — ATS Heavy Equipment & CDL Training',
+    description: 'Begin your enrollment at Associated Training Services. Choose your program, verify GI Bill eligibility, and get certified in as little as 4 weeks. (800) 383-7364.',
+    schema: {
+      '@context': 'https://schema.org',
+      '@type': 'WebPage',
+      '@id': 'https://www.operator-school.com/#enroll',
+      name: 'Start Enrollment — Associated Training Services',
+      description: 'Enroll in heavy equipment operator, crane operator, or CDL truck driving programs at ATS. GI Bill approved. Placement support included.',
+      breadcrumb: {
+        '@type': 'BreadcrumbList',
+        itemListElement: [
+          { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://www.operator-school.com/' },
+          { '@type': 'ListItem', position: 2, name: 'Start Enrollment' },
+        ],
+      },
+    },
+  });
 
   const go = (s) => { setStepKey(k => k + 1); setStep(s); window.scrollTo({ top: 0, behavior: 'smooth' }); };
 

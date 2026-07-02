@@ -1,4 +1,5 @@
 import React from 'react';
+import { useSEO } from './useSEO';
 
 const T = {
   bg:      '#FAFAF8',
@@ -34,6 +35,25 @@ const HISTORY = [
 const PRINCIPLES = ['Quality', 'Integrity', 'Pride'];
 
 export default function About({ onBack, onNavigate }) {
+  useSEO({
+    title: 'About ATS — Family-Owned Equipment Training School Since 1959',
+    description: 'Associated Training Services was founded in 1959 by Robert Klabacka. Family owned and operated for 65+ years. Quality, integrity, and pride — the ATS motto.',
+    schema: {
+      '@context': 'https://schema.org',
+      '@type': 'AboutPage',
+      '@id': 'https://www.operator-school.com/#about',
+      name: 'About Associated Training Services',
+      description: 'Associated Training Services has provided vocational training since 1959. Family owned, GI Bill approved, and operated on an 80-acre campus in Sun Prairie, Wisconsin.',
+      breadcrumb: {
+        '@type': 'BreadcrumbList',
+        itemListElement: [
+          { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://www.operator-school.com/' },
+          { '@type': 'ListItem', position: 2, name: 'About' },
+        ],
+      },
+    },
+  });
+
   return (
     <div style={{ minHeight: '100vh', background: T.bg, color: T.dark }}>
       <style>{`
