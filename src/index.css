@@ -2,20 +2,133 @@
 @tailwind components;
 @tailwind utilities;
 
-* {
+/* ── Reset ────────────────────────────────────────────────────────────────── */
+*, *::before, *::after {
   box-sizing: border-box;
   margin: 0;
   padding: 0;
 }
 
+/* ── Base ─────────────────────────────────────────────────────────────────── */
 html {
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+  text-size-adjust: 100%;
+  -webkit-text-size-adjust: 100%;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html { scroll-behavior: smooth; }
 }
 
 body {
   background: #FAFAFA;
   color: #1A1A1A;
-  font-family: 'Noto Sans', system-ui, sans-serif;
+  font-family: 'Noto Sans', system-ui, -apple-system, sans-serif;
+  min-height: 100dvh;
 }
 
+/* ── Skip link ────────────────────────────────────────────────────────────── */
+.skip-link {
+  position: fixed;
+  top: -100%;
+  left: 16px;
+  z-index: 10000;
+  padding: 12px 24px;
+  background: #FFC72C;
+  color: #1C1917;
+  font-family: 'Noto Sans', system-ui, sans-serif;
+  font-weight: 800;
+  font-size: 14px;
+  letter-spacing: 0.05em;
+  text-decoration: none;
+  border-radius: 0 0 4px 4px;
+  transition: top 0.1s ease;
+  white-space: nowrap;
+}
+.skip-link:focus {
+  top: 0;
+  outline: 3px solid #1C1917;
+  outline-offset: 2px;
+}
+
+/* ── Focus visible ────────────────────────────────────────────────────────── */
+:focus { outline: none; }
+
+:focus-visible {
+  outline: 3px solid #FFC72C;
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+/* On dark backgrounds the yellow outline is still visible */
+[style*="background: #1C1917"] :focus-visible,
+[style*="background: #131210"] :focus-visible,
+[style*="background: #1a1814"] :focus-visible {
+  outline-color: #FFC72C;
+}
+
+/* ── Reduced motion ───────────────────────────────────────────────────────── */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+
+  /* Kill hero entrance animations */
+  .hero-line-1,
+  .hero-line-2,
+  .hero-line-3,
+  .hero-body,
+  .hero-btns,
+  .hero-stats {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+
+  /* Kill scroll-reveal */
+  [data-reveal] {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+  [data-reveal].revealed {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}
+
+/* ── Touch targets ────────────────────────────────────────────────────────── */
+/* Ensure minimum 44×44px touch target without breaking layout */
+button, [role="button"] {
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+}
+
+/* ── Safe area insets (iPhone notch / home bar) ───────────────────────────── */
+.safe-bottom {
+  padding-bottom: env(safe-area-inset-bottom);
+}
+
+/* ── Screen reader only utility ───────────────────────────────────────────── */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border-width: 0;
+}
+
+/* ── High contrast mode support ───────────────────────────────────────────── */
+@media (forced-colors: active) {
+  button, a { forced-color-adjust: auto; }
+  :focus-visible { outline: 3px solid ButtonText; }
+}

@@ -57,7 +57,6 @@ export default function About({ onBack, onNavigate }) {
   return (
     <div style={{ minHeight: '100vh', background: T.bg, color: T.dark }}>
       <style>{`
-        @import url('https://fonts.googleapis.com/css2?family=Noto+Sans:wght@300;400;500;700;800;900&display=swap');
         * { box-sizing: border-box; }
 
         .ats-about-stats { display: grid; grid-template-columns: repeat(4, 1fr); }
@@ -73,11 +72,11 @@ export default function About({ onBack, onNavigate }) {
         }
       `}</style>
 
-      {/* Nav — white */}
-      <nav className="ats-about-nav" style={{ position: 'sticky', top: 0, zIndex: 50, background: 'rgba(250,250,248,0.96)', backdropFilter: 'blur(12px)', borderBottom: `1px solid ${T.rule}`, padding: '14px 28px' }}>
+      {/* Nav */}
+      <nav aria-label="Page navigation" className="ats-about-nav" style={{ position: 'sticky', top: 0, zIndex: 50, background: 'rgba(250,250,248,0.96)', backdropFilter: 'blur(12px)', WebkitBackdropFilter: 'blur(12px)', borderBottom: `1px solid ${T.rule}`, padding: '14px 28px' }}>
         <div style={{ maxWidth: 800, margin: '0 auto', display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
-          <button onClick={onBack} style={{ display: 'flex', alignItems: 'center', gap: 6, fontFamily: T.font, fontSize: 12, color: T.muted, background: 'none', border: 'none', cursor: 'pointer', padding: 0, letterSpacing: '0.06em' }}>
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M19 12H5M12 5l-7 7 7 7"/></svg>
+          <button type="button" onClick={onBack} style={{ display: 'flex', alignItems: 'center', gap: 6, fontFamily: T.font, fontSize: 12, color: T.muted, background: 'none', border: 'none', cursor: 'pointer', padding: 0, letterSpacing: '0.06em' }}>
+            <svg aria-hidden="true" focusable="false" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M19 12H5M12 5l-7 7 7 7"/></svg>
             Back
           </button>
           <img src="/logo.png" alt="ATS" style={{ height: 36, width: 36, objectFit: 'contain' }} />
@@ -87,6 +86,7 @@ export default function About({ onBack, onNavigate }) {
         </div>
       </nav>
 
+      <main id="main-content">
       <div className="ats-about-pad" style={{ maxWidth: 800, margin: '0 auto', padding: '64px 28px 100px' }}>
 
         {/* Page label */}
@@ -174,7 +174,7 @@ export default function About({ onBack, onNavigate }) {
 
         {/* CTA */}
         <div style={{ marginTop: 56, display: 'flex', gap: 12, alignItems: 'center' }}>
-          <button onClick={onBack} style={{ fontFamily: T.display, fontWeight: 800, fontSize: 13, letterSpacing: '0.12em', textTransform: 'uppercase', padding: '14px 32px', background: T.dark, color: '#fff', border: 'none', cursor: 'pointer' }}>
+          <button type="button" onClick={onBack} style={{ fontFamily: T.display, fontWeight: 800, fontSize: 13, letterSpacing: '0.12em', textTransform: 'uppercase', padding: '14px 32px', background: T.dark, color: '#fff', border: 'none', cursor: 'pointer' }}>
             View Programs &rarr;
           </button>
           <a href="tel:8003837364" style={{ fontFamily: T.font, fontSize: 13, color: T.muted, textDecoration: 'none', letterSpacing: '0.04em' }}>
@@ -183,6 +183,7 @@ export default function About({ onBack, onNavigate }) {
         </div>
 
       </div>
+      </main>
 
       {/* Footer */}
       <footer style={{ borderTop: `1px solid ${T.rule}`, padding: '24px 28px', background: T.surface }}>
@@ -196,7 +197,7 @@ export default function About({ onBack, onNavigate }) {
               { label: 'Terms of Service', page: 'terms' },
               { label: 'Accessibility',    page: 'accessibility' },
             ].map((l) => (
-              <button key={l.page} onClick={() => onNavigate(l.page)}
+              <button type="button" key={l.page} onClick={() => onNavigate(l.page)}
                 style={{ fontFamily: T.font, fontSize: 11, color: T.dim, background: 'none', border: 'none', cursor: 'pointer', padding: 0, transition: 'color .15s' }}
                 onMouseEnter={(e) => e.currentTarget.style.color = T.dark}
                 onMouseLeave={(e) => e.currentTarget.style.color = T.dim}

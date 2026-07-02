@@ -246,12 +246,14 @@ function UploadSlot({ label, required, file, status, onFile }) {
 // Tufte underline-only style — no box, no background.
 function Field({ label, fieldKey, type, placeholder, required, value, onChange, inputRef }) {
   const [focused, setFocused] = useState(false);
+  const inputId = fieldKey ? `onboard-${fieldKey}` : undefined;
   return (
     <div style={{ marginBottom: 24 }}>
-      <label style={{ display: 'block', fontFamily: T.font, fontSize: 10, color: T.muted, letterSpacing: '0.14em', textTransform: 'uppercase', marginBottom: 6 }}>
+      <label htmlFor={inputId} style={{ display: 'block', fontFamily: T.font, fontSize: 10, color: T.muted, letterSpacing: '0.14em', textTransform: 'uppercase', marginBottom: 6 }}>
         {label}{required && <span style={{ color: T.accent, marginLeft: 3 }}>*</span>}
       </label>
       <input
+        id={inputId}
         ref={inputRef}
         type={type} required={required} placeholder={placeholder}
         value={value}
@@ -286,7 +288,7 @@ function PrimaryBtn({ children, onClick, disabled, type = 'button', style: ext =
 
 function GhostBtn({ children, onClick, style: ext = {} }) {
   return (
-    <button onClick={onClick} style={{
+    <button type="button" onClick={onClick} style={{
       fontFamily: T.font, fontWeight: 500, fontSize: 12, color: T.muted,
       background: 'none', border: `1px solid ${T.rule}`, padding: '12px 24px',
       cursor: 'pointer', letterSpacing: '0.06em',
@@ -581,6 +583,7 @@ function Step5Veteran({ onDone }) {
                   <span style={{ fontFamily: T.font, fontWeight: 400, fontSize: 16, color: T.muted, marginLeft: 10 }}>months</span>
                 </p>
                 <input type="range" min={0} max={48} value={months}
+                  aria-label="Months of active duty service"
                   onChange={e => setMonths(+e.target.value)}
                   style={{ width: '100%', accentColor: T.accent, marginBottom: 24, marginTop: 8 }} />
                 <PrimaryBtn onClick={() => setResults(true)}>Check My Eligibility &rarr;</PrimaryBtn>
@@ -734,10 +737,8 @@ export default function Onboard({ onBack, onNavigate }) {
 
   return (
     <div style={{ minHeight: '100vh', background: T.bg, color: '#fff' }}>
-      {/* Font injection */}
+      {/* Styles */}
       <style>{`
-        @import url('https://fonts.googleapis.com/css2?family=Noto+Sans:wght@300;400;500;700;800;900&display=swap');
-
         @keyframes ats-in   { from { opacity:0; transform:translateY(12px) } to { opacity:1; transform:none } }
         @keyframes ats-scan { 0% { left:-35% } 100% { left:140% } }
         @keyframes ats-spin { to { transform:rotate(360deg) } }
@@ -748,10 +749,10 @@ export default function Onboard({ onBack, onNavigate }) {
       `}</style>
 
       {/* Nav */}
-      <nav style={{ position: 'sticky', top: 0, zIndex: 50, background: 'rgba(19,18,16,0.95)', backdropFilter: 'blur(12px)', borderBottom: `1px solid ${T.rule}`, padding: '14px 28px' }}>
+      <nav aria-label="Page navigation" style={{ position: 'sticky', top: 0, zIndex: 50, background: 'rgba(19,18,16,0.95)', backdropFilter: 'blur(12px)', WebkitBackdropFilter: 'blur(12px)', borderBottom: `1px solid ${T.rule}`, padding: '14px 28px' }}>
         <div style={{ maxWidth: 640, margin: '0 auto', display: 'flex', alignItems: 'center', gap: 24 }}>
-          <button onClick={onBack} style={{ display: 'flex', alignItems: 'center', gap: 6, fontFamily: T.font, fontSize: 12, color: T.muted, background: 'none', border: 'none', cursor: 'pointer', padding: 0, letterSpacing: '0.06em', flexShrink: 0 }}>
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M19 12H5M12 5l-7 7 7 7"/></svg>
+          <button type="button" onClick={onBack} style={{ display: 'flex', alignItems: 'center', gap: 6, fontFamily: T.font, fontSize: 12, color: T.muted, background: 'none', border: 'none', cursor: 'pointer', padding: 0, letterSpacing: '0.06em', flexShrink: 0 }}>
+            <svg aria-hidden="true" focusable="false" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M19 12H5M12 5l-7 7 7 7"/></svg>
             Back
           </button>
           <img src="/logo.png" alt="ATS" style={{ height: 36, width: 36, objectFit: 'contain', flexShrink: 0 }} />
@@ -765,6 +766,7 @@ export default function Onboard({ onBack, onNavigate }) {
       </nav>
 
       {/* Content */}
+      <main id="main-content">
       <div style={{ maxWidth: 560, margin: '0 auto', padding: '52px 24px 80px' }} key={stepKey}>
         {step === 1 && <Step1 onNext={(t, c) => { setUserType(t); setContact(c); go(2); }} />}
         {step === 2 && <Step2 onNext={({ program: p }) => { setProgram(p); go(3); }} />}
@@ -773,6 +775,8 @@ export default function Onboard({ onBack, onNavigate }) {
         {step === 5 && userType === 'veteran'  && <Step5Veteran onDone={onBack} />}
         {step === 5 && userType === 'civilian' && <Step5Civilian program={program} onDone={onBack} />}
       </div>
+
+      </main>
 
       {/* Footer */}
       <footer style={{ borderTop: `1px solid ${T.rule}`, padding: '20px 28px' }}>
@@ -786,7 +790,7 @@ export default function Onboard({ onBack, onNavigate }) {
               { label: 'Terms of Service', page: 'terms' },
               { label: 'Accessibility',    page: 'accessibility' },
             ].map((l) => (
-              <button key={l.page} onClick={() => onNavigate(l.page)}
+              <button type="button" key={l.page} onClick={() => onNavigate(l.page)}
                 style={{ fontFamily: T.font, fontSize: 11, color: T.dim, background: 'none', border: 'none', cursor: 'pointer', padding: 0, transition: 'color .15s' }}
                 onMouseEnter={(e) => e.currentTarget.style.color = T.muted}
                 onMouseLeave={(e) => e.currentTarget.style.color = T.dim}

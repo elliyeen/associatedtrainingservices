@@ -166,22 +166,22 @@ const SOCIALS = [
   {
     label: 'Facebook',
     href: 'https://www.facebook.com/ATSheavyequipmentschool/#',
-    icon: <svg className="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M24 12.073C24 5.404 18.627 0 12 0S0 5.404 0 12.073C0 18.1 4.388 23.094 10.125 24v-8.437H7.078v-3.49h3.047V9.41c0-3.025 1.792-4.697 4.533-4.697 1.312 0 2.686.236 2.686.236v2.97h-1.513c-1.491 0-1.956.93-1.956 1.886v2.267h3.328l-.532 3.49h-2.796V24C19.612 23.094 24 18.1 24 12.073z"/></svg>,
+    icon: <svg aria-hidden="true" focusable="false" className="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M24 12.073C24 5.404 18.627 0 12 0S0 5.404 0 12.073C0 18.1 4.388 23.094 10.125 24v-8.437H7.078v-3.49h3.047V9.41c0-3.025 1.792-4.697 4.533-4.697 1.312 0 2.686.236 2.686.236v2.97h-1.513c-1.491 0-1.956.93-1.956 1.886v2.267h3.328l-.532 3.49h-2.796V24C19.612 23.094 24 18.1 24 12.073z"/></svg>,
   },
   {
     label: 'X',
     href: 'https://x.com/equipmentschool',
-    icon: <svg className="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>,
+    icon: <svg aria-hidden="true" focusable="false" className="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>,
   },
   {
     label: 'YouTube',
     href: 'https://www.youtube.com/channel/UCHvcNTo0Qvzde1qRhOV1VTw',
-    icon: <svg className="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>,
+    icon: <svg aria-hidden="true" focusable="false" className="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>,
   },
   {
     label: 'LinkedIn',
     href: 'https://www.linkedin.com/in/associated-training-services-10236814',
-    icon: <svg className="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>,
+    icon: <svg aria-hidden="true" focusable="false" className="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>,
   },
 ];
 
@@ -240,9 +240,14 @@ export default function App() {
     <div style={{ background: T.bg, color: T.text, fontFamily: T.font }}>
 
       <style>{`
-        @import url('https://fonts.googleapis.com/css2?family=Noto+Sans:wght@300;400;500;700;800;900&display=swap');
-        html { scroll-behavior: smooth; }
         body { background: ${T.bg} !important; }
+
+        /* ── Tablet (601–900px) ── */
+        @media (max-width: 900px) and (min-width: 601px) {
+          .ats-hero-pad  { padding: 80px 28px 88px !important; }
+          .ats-section   { padding: 72px 28px !important; }
+          .ats-form-card { padding: 32px 28px !important; }
+        }
 
         /* ── Layout grids ── */
         .ats-nav-links { display: flex; }
@@ -429,7 +434,7 @@ export default function App() {
       `}</style>
 
       {/* ── Sticky Nav ─────────────────────────────────────────── */}
-      <nav style={{ position: 'sticky', top: 0, zIndex: 50, background: T.surface, borderBottom: `1px solid ${T.border}` }}>
+      <nav aria-label="Main navigation" style={{ position: 'sticky', top: 0, zIndex: 50, background: T.surface, borderBottom: `1px solid ${T.border}` }}>
         <div className="ats-nav-inner" style={{ maxWidth: 1200, margin: '0 auto', padding: '0 32px', height: 64, display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
 
           <a href="#" style={{ display: 'flex', alignItems: 'center', flexShrink: 0, textDecoration: 'none' }}>
@@ -447,18 +452,21 @@ export default function App() {
               onMouseEnter={() => setProgramsOpen(true)}
               onMouseLeave={() => setProgramsOpen(false)}
             >
-              <button className="ats-nav-link"
+              <button type="button" className="ats-nav-link"
+                aria-expanded={programsOpen}
+                aria-haspopup="true"
+                aria-controls="programs-menu"
                 style={{ fontFamily: T.font, fontSize: 14, fontWeight: 500, background: 'none', border: 'none', cursor: 'pointer', display: 'flex', alignItems: 'center', gap: 5, padding: '20px 0' }}
               >
                 Programs
-                <svg width="11" height="11" viewBox="0 0 20 20" fill="currentColor" style={{ opacity: 0.5, transition: 'transform .2s', transform: programsOpen ? 'rotate(180deg)' : 'none' }}>
+                <svg aria-hidden="true" focusable="false" width="11" height="11" viewBox="0 0 20 20" fill="currentColor" style={{ opacity: 0.5, transition: 'transform .2s', transform: programsOpen ? 'rotate(180deg)' : 'none' }}>
                   <path d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z"/>
                 </svg>
               </button>
               {programsOpen && (
-                <div style={{ position: 'absolute', top: '100%', left: 0, background: T.surface, border: `1px solid ${T.border}`, boxShadow: '0 12px 40px rgba(0,0,0,0.10)', minWidth: 224, padding: '6px 0', zIndex: 100 }}>
+                <div id="programs-menu" role="menu" style={{ position: 'absolute', top: '100%', left: 0, background: T.surface, border: `1px solid ${T.border}`, boxShadow: '0 12px 40px rgba(0,0,0,0.10)', minWidth: 224, padding: '6px 0', zIndex: 100 }}>
                   {PROGRAMS.map((item) => (
-                    <a key={item} href="#programs" className="ats-drop-item"
+                    <a key={item} href="#programs" role="menuitem" className="ats-drop-item"
                       style={{ display: 'block', padding: '10px 20px', fontFamily: T.font, fontSize: 13, color: T.muted, textDecoration: 'none' }}
                     >{item}</a>
                   ))}
@@ -467,7 +475,7 @@ export default function App() {
             </div>
             <a href="#veterans" className="ats-nav-link" style={{ fontFamily: T.font, fontSize: 14, fontWeight: 500, textDecoration: 'none', padding: '20px 0' }}>For Veterans</a>
             <a href="#enroll"   className="ats-nav-link" style={{ fontFamily: T.font, fontSize: 14, fontWeight: 500, textDecoration: 'none', padding: '20px 0' }}>Financial Aid</a>
-            <button onClick={() => setPage('hiring')} className="ats-nav-link" style={{ fontFamily: T.font, fontSize: 14, fontWeight: 500, background: 'none', border: 'none', cursor: 'pointer', padding: '20px 0' }}>Hire Instructors</button>
+            <button type="button" onClick={() => setPage('hiring')} className="ats-nav-link" style={{ fontFamily: T.font, fontSize: 14, fontWeight: 500, background: 'none', border: 'none', cursor: 'pointer', padding: '20px 0' }}>Hire Instructors</button>
           </div>
 
           <div style={{ display: 'flex', alignItems: 'center', gap: 16 }}>
@@ -475,16 +483,19 @@ export default function App() {
               onMouseEnter={(e) => e.currentTarget.style.opacity = '.7'}
               onMouseLeave={(e) => e.currentTarget.style.opacity = '1'}
             >
-              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
+              <svg aria-hidden="true" focusable="false" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
                 <path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 10.8a19.79 19.79 0 01-2.85-8.7A2 2 0 012.18 0h3a2 2 0 012 1.72 12.84 12.84 0 00.7 2.81 2 2 0 01-.45 2.11L6.91 7.09a16 16 0 006 6l.46-.46a2 2 0 012.11-.45 12.84 12.84 0 002.81.7A2 2 0 0122 14.92z"/>
               </svg>
               (800) 383-7364
             </a>
-            <button className="ats-ham"
+            <button type="button" className="ats-ham"
               onClick={() => setMobileOpen(!mobileOpen)}
-              style={{ background: 'none', border: 'none', cursor: 'pointer', padding: 4, alignItems: 'center', justifyContent: 'center' }}
+              aria-label={mobileOpen ? 'Close menu' : 'Open menu'}
+              aria-expanded={mobileOpen}
+              aria-controls="mobile-nav"
+              style={{ background: 'none', border: 'none', cursor: 'pointer', padding: 0, width: 44, height: 44, alignItems: 'center', justifyContent: 'center' }}
             >
-              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke={T.text} strokeWidth="2" strokeLinecap="round">
+              <svg aria-hidden="true" focusable="false" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke={T.text} strokeWidth="2" strokeLinecap="round">
                 {mobileOpen
                   ? <><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></>
                   : <><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></>
@@ -495,7 +506,7 @@ export default function App() {
         </div>
 
         {mobileOpen && (
-          <div style={{ borderTop: `1px solid ${T.rule}`, background: T.surface, padding: '20px 32px 24px' }}>
+          <div id="mobile-nav" aria-label="Mobile navigation" style={{ borderTop: `1px solid ${T.rule}`, background: T.surface, padding: '20px 32px 24px' }}>
             <div style={{ display: 'flex', flexDirection: 'column', gap: 18 }}>
               <a href="#programs" onClick={() => setMobileOpen(false)} style={{ fontFamily: T.font, fontSize: 16, fontWeight: 500, color: T.text, textDecoration: 'none' }}>Programs</a>
               <a href="#veterans" onClick={() => setMobileOpen(false)} style={{ fontFamily: T.font, fontSize: 16, fontWeight: 500, color: T.text, textDecoration: 'none' }}>For Veterans</a>
@@ -509,10 +520,13 @@ export default function App() {
         )}
       </nav>
 
+      {/* ── Main content ───────────────────────────────────────── */}
+      <main id="main-content">
+
       {/* ── Hero ──────────────────────────────────────────────── */}
       <section style={{ background: T.dark, minHeight: '92vh', display: 'flex', alignItems: 'center', position: 'relative', overflow: 'hidden' }}>
-        <div style={{ position: 'absolute', inset: 0, backgroundImage: 'url("/hero.jpg")', backgroundSize: 'cover', backgroundPosition: 'center right' }} />
-        <div style={{ position: 'absolute', inset: 0, background: 'linear-gradient(to right, #1C1917 36%, rgba(28,25,23,.82) 60%, rgba(28,25,23,.10) 100%)' }} />
+        <div aria-hidden="true" style={{ position: 'absolute', inset: 0, backgroundImage: 'url("/hero.jpg")', backgroundSize: 'cover', backgroundPosition: 'center right' }} />
+        <div aria-hidden="true" style={{ position: 'absolute', inset: 0, background: 'linear-gradient(to right, #1C1917 36%, rgba(28,25,23,.82) 60%, rgba(28,25,23,.10) 100%)' }} />
 
         <div className="ats-hero-pad" style={{ position: 'relative', zIndex: 2, maxWidth: 1200, margin: '0 auto', width: '100%', padding: '100px 32px' }}>
           <p className="hero-line-1" style={{ fontFamily: T.font, fontSize: 11, letterSpacing: '0.22em', textTransform: 'uppercase', color: 'rgba(255,255,255,0.45)', fontWeight: 700, marginBottom: 20 }}>
@@ -642,8 +656,8 @@ export default function App() {
               { label: 'Phone Number', name: 'phone', type: 'tel',   placeholder: '(555) 555-5555' },
             ].map((f) => (
               <div key={f.name} className="ats-field-wrap">
-                <label className="ats-label">{f.label}</label>
-                <input type={f.type} name={f.name} required
+                <label htmlFor={`form-${f.name}`} className="ats-label">{f.label}</label>
+                <input id={`form-${f.name}`} type={f.type} name={f.name} required
                   value={formData[f.name]} onChange={handleChange}
                   placeholder={f.placeholder}
                   className="ats-field"
@@ -651,9 +665,9 @@ export default function App() {
               </div>
             ))}
             <div className="ats-field-wrap">
-              <label className="ats-label">Program of Interest</label>
-              <select name="program" required value={formData.program} onChange={handleChange} className="ats-field"
-                style={{ appearance: 'none', cursor: 'pointer', color: formData.program ? T.text : T.dim }}
+              <label htmlFor="form-program" className="ats-label">Program of Interest</label>
+              <select id="form-program" name="program" required value={formData.program} onChange={handleChange} className="ats-field"
+                style={{ appearance: 'none', WebkitAppearance: 'none', cursor: 'pointer', color: formData.program ? T.text : T.dim }}
               >
                 <option value="">Select a Program</option>
                 <option value="Heavy Equipment">Heavy Equipment Operator</option>
@@ -667,6 +681,8 @@ export default function App() {
           </form>
         </div>
       </section>
+
+      </main>{/* end #main-content */}
 
       {/* ── Footer ────────────────────────────────────────────── */}
       <footer style={{ background: T.dark }}>

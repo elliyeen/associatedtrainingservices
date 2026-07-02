@@ -75,7 +75,6 @@ export default function Accessibility({ onBack, onNavigate }) {
   return (
     <div style={{ minHeight: '100vh', background: T.bg, color: T.dark }}>
       <style>{`
-        @import url('https://fonts.googleapis.com/css2?family=Noto+Sans:wght@300;400;500;700;800;900&display=swap');
         * { box-sizing: border-box; }
         .ats-legal-nav { padding: 14px 28px; }
         .ats-legal-pad { padding: 64px 28px 100px; }
@@ -93,10 +92,10 @@ export default function Accessibility({ onBack, onNavigate }) {
       `}</style>
 
       {/* Nav */}
-      <nav className="ats-legal-nav" style={{ position: 'sticky', top: 0, zIndex: 50, background: 'rgba(250,250,248,0.96)', backdropFilter: 'blur(12px)', borderBottom: `1px solid ${T.rule}` }}>
+      <nav aria-label="Page navigation" className="ats-legal-nav" style={{ position: 'sticky', top: 0, zIndex: 50, background: 'rgba(250,250,248,0.96)', backdropFilter: 'blur(12px)', WebkitBackdropFilter: 'blur(12px)', borderBottom: `1px solid ${T.rule}` }}>
         <div style={{ maxWidth: 800, margin: '0 auto', display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
-          <button onClick={onBack} style={{ display: 'flex', alignItems: 'center', gap: 6, fontFamily: T.font, fontSize: 12, color: T.muted, background: 'none', border: 'none', cursor: 'pointer', padding: 0, letterSpacing: '0.06em' }}>
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M19 12H5M12 5l-7 7 7 7"/></svg>
+          <button type="button" onClick={onBack} style={{ display: 'flex', alignItems: 'center', gap: 6, fontFamily: T.font, fontSize: 12, color: T.muted, background: 'none', border: 'none', cursor: 'pointer', padding: 0, letterSpacing: '0.06em' }}>
+            <svg aria-hidden="true" focusable="false" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M19 12H5M12 5l-7 7 7 7"/></svg>
             Back
           </button>
           <img src="/logo.png" alt="ATS" style={{ height: 36, width: 36, objectFit: 'contain' }}
@@ -109,6 +108,7 @@ export default function Accessibility({ onBack, onNavigate }) {
         </div>
       </nav>
 
+      <main id="main-content">
       {/* Content */}
       <div className="ats-legal-pad" style={{ maxWidth: 800, margin: '0 auto' }}>
 
@@ -140,6 +140,7 @@ export default function Accessibility({ onBack, onNavigate }) {
         ))}
 
       </div>
+      </main>
 
       {/* Footer */}
       <footer style={{ borderTop: `1px solid ${T.rule}`, padding: '24px 28px', background: T.surface }}>
@@ -149,9 +150,9 @@ export default function Accessibility({ onBack, onNavigate }) {
               &copy; 2026 Associated Training Services. All rights reserved.
             </p>
             <div style={{ display: 'flex', gap: 20, flexWrap: 'wrap' }}>
-              <button onClick={() => onNavigate('privacy')} className="ats-legal-foot-link">Privacy Policy</button>
-              <button onClick={() => onNavigate('terms')} className="ats-legal-foot-link">Terms of Service</button>
-              <button className="ats-legal-foot-link active">Accessibility</button>
+              <button type="button" onClick={() => onNavigate('privacy')} className="ats-legal-foot-link">Privacy Policy</button>
+              <button type="button" onClick={() => onNavigate('terms')} className="ats-legal-foot-link">Terms of Service</button>
+              <button type="button" className="ats-legal-foot-link active">Accessibility</button>
             </div>
           </div>
         </div>

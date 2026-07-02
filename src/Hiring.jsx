@@ -77,8 +77,6 @@ export default function Hiring({ onBack, onNavigate }) {
   return (
     <div style={{ background: T.bg, color: T.text, fontFamily: T.font }}>
       <style>{`
-        @import url('https://fonts.googleapis.com/css2?family=Noto+Sans:wght@300;400;500;700;800;900&display=swap');
-        html { scroll-behavior: smooth; }
         body { background: ${T.bg} !important; }
 
         [data-reveal] {
@@ -168,10 +166,10 @@ export default function Hiring({ onBack, onNavigate }) {
       `}</style>
 
       {/* ── Nav ──────────────────────────────────────────────── */}
-      <nav style={{ position: 'sticky', top: 0, zIndex: 50, background: T.surface, borderBottom: `1px solid ${T.border}` }}>
+      <nav aria-label="Page navigation" style={{ position: 'sticky', top: 0, zIndex: 50, background: T.surface, borderBottom: `1px solid ${T.border}` }}>
         <div className="hire-nav-inner" style={{ maxWidth: 1200, margin: '0 auto', padding: '0 32px', height: 64, display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
-          <button onClick={onBack} className="hire-nav-back">
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+          <button type="button" onClick={onBack} className="hire-nav-back">
+            <svg aria-hidden="true" focusable="false" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
               <path d="M19 12H5M12 5l-7 7 7 7"/>
             </svg>
             Back
@@ -186,6 +184,7 @@ export default function Hiring({ onBack, onNavigate }) {
         </div>
       </nav>
 
+      <main id="main-content">
       {/* ── Hero ─────────────────────────────────────────────── */}
       <section className="hire-hero-pad" style={{ background: T.dark, minHeight: '80vh', display: 'flex', alignItems: 'center', position: 'relative', overflow: 'hidden', padding: '80px 32px' }}>
         {/* Subtle texture */}
@@ -333,8 +332,8 @@ export default function Hiring({ onBack, onNavigate }) {
                   { label: 'Last Name',  name: 'lastName',  type: 'text' },
                 ].map((f) => (
                   <div key={f.name} className="hire-field-wrap" style={{ marginBottom: 28 }}>
-                    <label className="hire-label">{f.label} <span style={{ color: T.accent }}>*</span></label>
-                    <input type={f.type} name={f.name} required
+                    <label htmlFor={`hire-${f.name}`} className="hire-label">{f.label} <span style={{ color: T.accent }}>*</span></label>
+                    <input id={`hire-${f.name}`} type={f.type} name={f.name} required
                       value={form[f.name]} onChange={handleChange}
                       className="hire-field" />
                   </div>
@@ -347,8 +346,8 @@ export default function Hiring({ onBack, onNavigate }) {
                   { label: 'State', name: 'state', type: 'text', maxLength: 2, placeholder: 'WI' },
                 ].map((f) => (
                   <div key={f.name} className="hire-field-wrap" style={{ marginBottom: 28 }}>
-                    <label className="hire-label">{f.label} <span style={{ color: T.accent }}>*</span></label>
-                    <input type={f.type} name={f.name} required
+                    <label htmlFor={`hire-${f.name}`} className="hire-label">{f.label} <span style={{ color: T.accent }}>*</span></label>
+                    <input id={`hire-${f.name}`} type={f.type} name={f.name} required
                       maxLength={f.maxLength} placeholder={f.placeholder}
                       value={form[f.name]} onChange={handleChange}
                       className="hire-field" style={{ textTransform: f.name === 'state' ? 'uppercase' : 'none' }} />
@@ -361,8 +360,8 @@ export default function Hiring({ onBack, onNavigate }) {
                 { label: 'Contact Number', name: 'phone', type: 'tel',   placeholder: '(555) 555-5555' },
               ].map((f) => (
                 <div key={f.name} className="hire-field-wrap" style={{ marginBottom: 28 }}>
-                  <label className="hire-label">{f.label} <span style={{ color: T.accent }}>*</span></label>
-                  <input type={f.type} name={f.name} required
+                  <label htmlFor={`hire-${f.name}`} className="hire-label">{f.label} <span style={{ color: T.accent }}>*</span></label>
+                  <input id={`hire-${f.name}`} type={f.type} name={f.name} required
                     placeholder={f.placeholder}
                     value={form[f.name]} onChange={handleChange}
                     className="hire-field" />
@@ -380,6 +379,8 @@ export default function Hiring({ onBack, onNavigate }) {
         </div>
       </section>
 
+      </main>
+
       {/* ── Footer ───────────────────────────────────────────── */}
       <footer style={{ background: T.dark, borderTop: `1px solid ${T.rule}`, padding: '24px 32px' }}>
         <div style={{ maxWidth: 1200, margin: '0 auto', display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: 12 }}>
@@ -396,7 +397,7 @@ export default function Hiring({ onBack, onNavigate }) {
               { label: 'Terms of Service', page: 'terms' },
               { label: 'Accessibility',    page: 'accessibility' },
             ].map((l) => (
-              <button key={l.page} onClick={() => onNavigate(l.page)}
+              <button type="button" key={l.page} onClick={() => onNavigate(l.page)}
                 style={{ fontFamily: T.font, fontSize: 11, color: 'rgba(255,255,255,0.30)', background: 'none', border: 'none', cursor: 'pointer', padding: 0, transition: 'color .15s' }}
                 onMouseEnter={(e) => e.currentTarget.style.color = 'rgba(255,255,255,0.70)'}
                 onMouseLeave={(e) => e.currentTarget.style.color = 'rgba(255,255,255,0.30)'}
