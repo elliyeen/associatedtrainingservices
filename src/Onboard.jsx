@@ -50,24 +50,26 @@ function useAbandonDetection({ contact, step, program, userType }) {
 }
 
 // ─── Data ─────────────────────────────────────────────────────────────────────
+const BASE = import.meta.env.BASE_URL;
+
 const PROGRAM_DATA = {
   'heavy-equipment': {
-    label: 'Heavy Equipment Operator', tag: 'Program 01', image: '/equip.jpg',
+    label: 'Heavy Equipment Operator', tag: 'Program 01', image: `${BASE}equip.jpg`,
     duration: '3–6 wks', salary: '$55K–$78K', startDate: 'Aug 11, 2025',
     desc: 'Bulldozers, excavators, scrapers, dump trucks. Direct access to construction sites nationwide.',
   },
   crane: {
-    label: 'Crane Operator', tag: 'Program 02', image: '/crane.jpg',
+    label: 'Crane Operator', tag: 'Program 02', image: `${BASE}crane.jpg`,
     duration: '4–8 wks', salary: '$62K–$85K', startDate: 'Aug 25, 2025',
     desc: 'NCCCO certification prep. Mobile and tower cranes. Hands-on operating time every day.',
   },
   cdl: {
-    label: 'Class-A CDL Truck Driving', tag: 'Program 03', image: '/cdl.jpg',
+    label: 'Class-A CDL Truck Driving', tag: 'Program 03', image: `${BASE}cdl.jpg`,
     duration: '4 wks', salary: '$50K–$70K', startDate: 'Aug 11, 2025',
     desc: "Earn your commercial driver's license. Pairs perfectly with heavy equipment certification.",
   },
   unsure: {
-    label: 'Heavy Equipment Operator', tag: 'Most Popular', image: '/equip.jpg',
+    label: 'Heavy Equipment Operator', tag: 'Most Popular', image: `${BASE}equip.jpg`,
     duration: '3–6 wks', salary: '$55K–$78K', startDate: 'Aug 11, 2025',
     desc: 'Our most popular program for career changers. Instructors will help you find your perfect fit.',
   },
@@ -755,7 +757,7 @@ export default function Onboard({ onBack, onNavigate }) {
             <svg aria-hidden="true" focusable="false" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M19 12H5M12 5l-7 7 7 7"/></svg>
             Back
           </button>
-          <img src="/logo.png" alt="ATS" style={{ height: 36, width: 36, objectFit: 'contain', flexShrink: 0 }} />
+          <img src={`${BASE}logo.png`} alt="ATS" style={{ height: 36, width: 36, objectFit: 'contain', flexShrink: 0 }} />
           <div style={{ flex: 1 }}>
             <StepBar current={step} total={5} />
           </div>

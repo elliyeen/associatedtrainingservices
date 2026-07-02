@@ -46,6 +46,8 @@ const BENEFITS = [
   'Equal opportunity employer',
 ];
 
+const BASE = import.meta.env.BASE_URL;
+
 export default function Hiring({ onBack, onNavigate }) {
   const [form, setForm]           = useState({ firstName: '', lastName: '', city: '', state: '', email: '', phone: '' });
   const [submitted, setSubmitted] = useState(false);
@@ -175,7 +177,7 @@ export default function Hiring({ onBack, onNavigate }) {
             Back
           </button>
           <a href="#" style={{ display: 'flex', alignItems: 'center', textDecoration: 'none' }}>
-            <img src="/logo.png" alt="ATS" style={{ height: 40, width: 40, objectFit: 'contain' }}
+            <img src={`${BASE}logo.png`} alt="ATS" style={{ height: 40, width: 40, objectFit: 'contain' }}
               onError={(e) => { e.target.style.display = 'none'; e.target.nextSibling.style.display = 'flex'; }}
             />
             <span style={{ display: 'none', alignItems: 'center', background: T.dark, color: '#fff', fontFamily: T.display, fontWeight: 800, fontSize: 16, padding: '4px 10px' }}>ATS</span>

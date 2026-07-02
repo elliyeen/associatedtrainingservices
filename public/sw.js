@@ -1,17 +1,18 @@
 /* ATS Service Worker — cache-first for assets, network-first for HTML */
 
 const CACHE  = 'ats-v1';
+const BASE = '/associatedtrainingservices';
 const ASSETS = [
-  '/',
-  '/index.html',
-  '/manifest.json',
-  '/logo.png',
-  '/hero.jpg',
-  '/veterans.jpg',
-  '/equip.jpg',
-  '/crane.jpg',
-  '/cdl.jpg',
-  '/favicon.svg',
+  `${BASE}/`,
+  `${BASE}/index.html`,
+  `${BASE}/manifest.json`,
+  `${BASE}/logo.png`,
+  `${BASE}/hero.jpg`,
+  `${BASE}/veterans.jpg`,
+  `${BASE}/equip.jpg`,
+  `${BASE}/crane.jpg`,
+  `${BASE}/cdl.jpg`,
+  `${BASE}/favicon.svg`,
 ];
 
 /* ── Install: precache static assets ─────────────────────────────────────── */
@@ -43,7 +44,7 @@ self.addEventListener('fetch', (event) => {
   // Navigation requests → serve cached index.html (SPA fallback)
   if (request.mode === 'navigate') {
     event.respondWith(
-      caches.match('/index.html').then((cached) => cached || fetch(request))
+      caches.match(`${BASE}/index.html`).then((cached) => cached || fetch(request))
     );
     return;
   }

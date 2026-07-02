@@ -123,6 +123,8 @@ const HOME_SCHEMA = {
   ],
 };
 
+const BASE = import.meta.env.BASE_URL;
+
 /* ─── Design tokens ──────────────────────────────────────────── */
 const T = {
   bg:      '#FAFAFA',
@@ -187,19 +189,19 @@ const SOCIALS = [
 
 const PROGRAM_CARDS = [
   {
-    img: '/equip.jpg', label: 'Program 01',
+    img: `${BASE}equip.jpg`, label: 'Program 01',
     title: 'HEAVY EQUIPMENT\nOPERATOR',
     desc: 'Bulldozers, excavators, scrapers, dump trucks. Direct access to construction sites nationwide.',
     duration: '3–6 wks', salary: '$55K–$78K',
   },
   {
-    img: '/crane.jpg', label: 'Program 02',
+    img: `${BASE}crane.jpg`, label: 'Program 02',
     title: 'CRANE OPERATOR\nTRAINING',
     desc: 'NCCCO certification prep. Mobile and tower cranes. Intensive hands-on operating time.',
     duration: '4–8 wks', salary: '$62K–$85K',
   },
   {
-    img: '/cdl.jpg', label: 'Program 03',
+    img: `${BASE}cdl.jpg`, label: 'Program 03',
     title: 'CLASS-A CDL\nTRUCK DRIVING',
     desc: "Earn your commercial driver's license. Pairs perfectly with heavy equipment certification.",
     duration: '4 wks', salary: '$50K–$70K',
@@ -438,7 +440,7 @@ export default function App() {
         <div className="ats-nav-inner" style={{ maxWidth: 1200, margin: '0 auto', padding: '0 32px', height: 64, display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
 
           <a href="#" style={{ display: 'flex', alignItems: 'center', flexShrink: 0, textDecoration: 'none' }}>
-            <img src="/logo.png" alt="ATS" style={{ height: 42, width: 42, objectFit: 'contain', transition: 'transform .2s cubic-bezier(.22,1,.36,1)' }}
+            <img src={`${BASE}logo.png`} alt="ATS" style={{ height: 42, width: 42, objectFit: 'contain', transition: 'transform .2s cubic-bezier(.22,1,.36,1)' }}
               onMouseEnter={(e) => e.target.style.transform = 'scale(1.08)'}
               onMouseLeave={(e) => e.target.style.transform = 'scale(1)'}
               onError={(e) => { e.target.style.display = 'none'; e.target.nextSibling.style.display = 'flex'; }}
@@ -525,7 +527,7 @@ export default function App() {
 
       {/* ── Hero ──────────────────────────────────────────────── */}
       <section style={{ background: T.dark, minHeight: '92vh', display: 'flex', alignItems: 'center', position: 'relative', overflow: 'hidden' }}>
-        <div aria-hidden="true" style={{ position: 'absolute', inset: 0, backgroundImage: 'url("/hero.jpg")', backgroundSize: 'cover', backgroundPosition: 'center right' }} />
+        <div aria-hidden="true" style={{ position: 'absolute', inset: 0, backgroundImage: `url("${BASE}hero.jpg")`, backgroundSize: 'cover', backgroundPosition: 'center right' }} />
         <div aria-hidden="true" style={{ position: 'absolute', inset: 0, background: 'linear-gradient(to right, #1C1917 36%, rgba(28,25,23,.82) 60%, rgba(28,25,23,.10) 100%)' }} />
 
         <div className="ats-hero-pad" style={{ position: 'relative', zIndex: 2, maxWidth: 1200, margin: '0 auto', width: '100%', padding: '100px 32px' }}>
@@ -605,7 +607,7 @@ export default function App() {
 
       {/* ── Veterans ──────────────────────────────────────────── */}
       <section id="veterans" className="ats-section" style={{
-        backgroundImage: 'linear-gradient(to right, rgba(28,25,23,0.93) 0%, rgba(28,25,23,0.72) 60%, rgba(28,25,23,0.40) 100%), url("/veterans.jpg")',
+        backgroundImage: `linear-gradient(to right, rgba(28,25,23,0.93) 0%, rgba(28,25,23,0.72) 60%, rgba(28,25,23,0.40) 100%), url("${BASE}veterans.jpg")`,
         backgroundSize: 'cover', backgroundPosition: 'center',
         padding: '88px 32px',
       }}>
@@ -690,7 +692,7 @@ export default function App() {
           <div className="ats-foot-grid" style={{ borderBottom: '1px solid rgba(255,255,255,0.08)', paddingBottom: 56 }}>
 
             <div style={{ display: 'flex', flexDirection: 'column', gap: 20 }}>
-              <img src="/logo.png" alt="ATS" style={{ height: 80, width: 80, objectFit: 'contain' }}
+              <img src={`${BASE}logo.png`} alt="ATS" style={{ height: 80, width: 80, objectFit: 'contain' }}
                 onError={(e) => { e.target.style.display = 'none'; e.target.nextSibling.style.display = 'block'; }}
               />
               <span style={{ display: 'none', color: '#fff', fontFamily: T.display, fontWeight: 800, fontSize: 21 }}>ATS</span>

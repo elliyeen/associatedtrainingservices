@@ -2,7 +2,8 @@
   "name": "Associated Training Services",
   "short_name": "ATS",
   "description": "Heavy equipment, crane operator, and CDL training since 1959. GI Bill® approved.",
-  "start_url": "/",
+  "start_url": "/associatedtrainingservices/",
+  "scope": "/associatedtrainingservices/",
   "display": "standalone",
   "orientation": "portrait-primary",
   "background_color": "#1C1917",
@@ -11,19 +12,19 @@
   "lang": "en-US",
   "icons": [
     {
-      "src": "/logo.png",
+      "src": "/associatedtrainingservices/logo.png",
       "sizes": "192x192",
       "type": "image/png",
       "purpose": "any"
     },
     {
-      "src": "/logo.png",
+      "src": "/associatedtrainingservices/logo.png",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "any"
     },
     {
-      "src": "/logo.png",
+      "src": "/associatedtrainingservices/logo.png",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "maskable"
@@ -34,8 +35,8 @@
       "name": "Start Enrollment",
       "short_name": "Enroll",
       "description": "Begin your enrollment application",
-      "url": "/#enroll",
-      "icons": [{ "src": "/logo.png", "sizes": "192x192" }]
+      "url": "/associatedtrainingservices/#enroll",
+      "icons": [{ "src": "/associatedtrainingservices/logo.png", "sizes": "192x192" }]
     },
     {
       "name": "Call Us",
@@ -46,7 +47,7 @@
   ],
   "screenshots": [
     {
-      "src": "/hero.jpg",
+      "src": "/associatedtrainingservices/hero.jpg",
       "sizes": "1200x630",
       "type": "image/jpeg",
       "form_factor": "wide",

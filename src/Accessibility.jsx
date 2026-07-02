@@ -65,6 +65,8 @@ const SECTIONS = [
   },
 ];
 
+const BASE = import.meta.env.BASE_URL;
+
 export default function Accessibility({ onBack, onNavigate }) {
   useSEO({
     title: 'Accessibility Statement — Associated Training Services',
@@ -98,7 +100,7 @@ export default function Accessibility({ onBack, onNavigate }) {
             <svg aria-hidden="true" focusable="false" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M19 12H5M12 5l-7 7 7 7"/></svg>
             Back
           </button>
-          <img src="/logo.png" alt="ATS" style={{ height: 36, width: 36, objectFit: 'contain' }}
+          <img src={`${BASE}logo.png`} alt="ATS" style={{ height: 36, width: 36, objectFit: 'contain' }}
             onError={(e) => { e.target.style.display = 'none'; e.target.nextSibling.style.display = 'block'; }}
           />
           <span style={{ display: 'none', fontFamily: T.display, fontWeight: 800, fontSize: 16, color: T.dark }}>ATS</span>

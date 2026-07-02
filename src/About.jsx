@@ -34,6 +34,8 @@ const HISTORY = [
 
 const PRINCIPLES = ['Quality', 'Integrity', 'Pride'];
 
+const BASE = import.meta.env.BASE_URL;
+
 export default function About({ onBack, onNavigate }) {
   useSEO({
     title: 'About ATS — Family-Owned Equipment Training School Since 1959',
@@ -79,7 +81,7 @@ export default function About({ onBack, onNavigate }) {
             <svg aria-hidden="true" focusable="false" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M19 12H5M12 5l-7 7 7 7"/></svg>
             Back
           </button>
-          <img src="/logo.png" alt="ATS" style={{ height: 36, width: 36, objectFit: 'contain' }} />
+          <img src={`${BASE}logo.png`} alt="ATS" style={{ height: 36, width: 36, objectFit: 'contain' }} />
           <a href="tel:8003837364" style={{ fontFamily: T.font, fontWeight: 500, fontSize: 12, color: T.dark, textDecoration: 'none', letterSpacing: '0.06em' }}>
             (800) 383-7364
           </a>
