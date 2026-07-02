@@ -208,6 +208,39 @@ const PROGRAM_CARDS = [
   },
 ];
 
+const TESTIMONIALS = [
+  {
+    name: 'Greg Martineau',
+    role: 'Crane Operator — 50-Ton Grove RT',
+    text: 'I just want to say thank you for the training and certification I received at ATS. I am now working for Tanco running a 50-ton Grove RT. The best thing I ever did was attend your school.',
+  },
+  {
+    name: 'Reuben S.',
+    role: 'Crane Operator — Midland, TX',
+    text: 'I would like to thank Associated Training Services for their help in furthering my career. I am now working in Midland, Texas as a Crane Operator. Couldn\'t be happier with my decision.',
+  },
+  {
+    name: 'Tyler Morrow',
+    role: 'Heavy Equipment & Crane Graduate',
+    text: 'Been here for the last 3 months for heavy and crane and it\'s always nice to see the staff and catch up. Great people, great instructors, great training.',
+  },
+  {
+    name: 'Steve Gonzalez',
+    role: 'Heavy Equipment Graduate',
+    text: 'All the instructors are helpful and knowledgeable with both the course study and industry information. I would highly recommend ATS to anyone looking to get into this field.',
+  },
+  {
+    name: 'Tad H.',
+    role: 'Crane Program Graduate',
+    text: 'Chris is a phenomenal teacher. He takes pride in his work and is very informative. I learned far more than I expected going into the program.',
+  },
+  {
+    name: 'John B.',
+    role: 'ATS — Crane Program',
+    text: 'I couldn\'t be happier with my decision to attend ATS. The instructors are top-notch and the hands-on operating time is invaluable. Returning for a second program.',
+  },
+];
+
 /* ─── App ─────────────────────────────────────────────────────── */
 export default function App() {
   const [page, setPage]             = useState('home');
@@ -433,6 +466,32 @@ export default function App() {
           transition: transform .2s cubic-bezier(.22,1,.36,1);
         }
         .vet-item:hover { transform: translateX(4px); }
+
+        /* ── Testimonial marquee ── */
+        @keyframes marquee-left {
+          from { transform: translateX(0); }
+          to   { transform: translateX(-50%); }
+        }
+        @keyframes marquee-right {
+          from { transform: translateX(-50%); }
+          to   { transform: translateX(0); }
+        }
+        .ats-marquee-track {
+          display: flex;
+          width: max-content;
+        }
+        .ats-marquee-track.going-left  { animation: marquee-left  42s linear infinite; }
+        .ats-marquee-track.going-right { animation: marquee-right 36s linear infinite; }
+        .ats-review-card {
+          flex-shrink: 0; width: 340px; margin: 0 10px;
+          padding: 28px 28px 24px;
+          background: rgba(255,255,255,0.035);
+          border: 1px solid rgba(255,255,255,0.07);
+          border-radius: 2px;
+        }
+        @media (prefers-reduced-motion: reduce) {
+          .ats-marquee-track { animation: none !important; }
+        }
       `}</style>
 
       {/* ── Sticky Nav ─────────────────────────────────────────── */}
@@ -603,6 +662,75 @@ export default function App() {
             ))}
           </div>
         </div>
+      </section>
+
+      {/* ── Testimonials ──────────────────────────────────────── */}
+      <section style={{ background: T.dark, padding: '88px 0', overflow: 'hidden' }} aria-label="Graduate testimonials">
+
+        {/* Header */}
+        <div data-reveal style={{ maxWidth: 1200, margin: '0 auto 52px', padding: '0 32px', textAlign: 'center' }}>
+          <p style={{ fontFamily: T.font, fontSize: 11, letterSpacing: '0.22em', textTransform: 'uppercase', color: T.accent, fontWeight: 700, marginBottom: 14 }}>
+            Graduate Reviews
+          </p>
+          <div style={{ display: 'flex', justifyContent: 'center', gap: 5, marginBottom: 18 }} aria-label="5 out of 5 stars">
+            {[0,1,2,3,4].map(i => (
+              <svg key={i} aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill={T.accent}>
+                <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
+              </svg>
+            ))}
+          </div>
+          <h2 style={{ fontFamily: T.display, fontWeight: 800, fontSize: 'clamp(1.8rem, 4vw, 3.2rem)', color: '#fff', lineHeight: 0.95, letterSpacing: '-0.01em', margin: '0 0 14px' }}>
+            WHAT OUR<br />GRADUATES SAY
+          </h2>
+          <p style={{ fontFamily: T.font, fontSize: 15, color: 'rgba(255,255,255,0.40)', margin: 0 }}>
+            Real reviews from ATS graduates working in the field.
+          </p>
+        </div>
+
+        {/* Row 1 — scrolls left */}
+        <div style={{ overflow: 'hidden', marginBottom: 16 }} aria-hidden="true">
+          <div className="ats-marquee-track going-left">
+            {[...TESTIMONIALS, ...TESTIMONIALS].map((t, i) => (
+              <div key={i} className="ats-review-card">
+                <div style={{ display: 'flex', gap: 3, marginBottom: 14 }}>
+                  {[0,1,2,3,4].map(j => (
+                    <svg key={j} aria-hidden="true" width="12" height="12" viewBox="0 0 24 24" fill={T.accent}>
+                      <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
+                    </svg>
+                  ))}
+                </div>
+                <p style={{ fontFamily: T.font, fontSize: 14, color: 'rgba(255,255,255,0.72)', lineHeight: 1.75, margin: '0 0 20px', fontStyle: 'italic' }}>
+                  "{t.text}"
+                </p>
+                <p style={{ fontFamily: T.font, fontWeight: 700, fontSize: 13, color: '#fff', margin: '0 0 3px' }}>{t.name}</p>
+                <p style={{ fontFamily: T.font, fontSize: 10, color: 'rgba(255,255,255,0.35)', letterSpacing: '0.12em', textTransform: 'uppercase', margin: 0 }}>{t.role}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+
+        {/* Row 2 — scrolls right, offset start */}
+        <div style={{ overflow: 'hidden' }} aria-hidden="true">
+          <div className="ats-marquee-track going-right">
+            {[...TESTIMONIALS.slice(3), ...TESTIMONIALS.slice(0,3), ...TESTIMONIALS.slice(3), ...TESTIMONIALS.slice(0,3)].map((t, i) => (
+              <div key={i} className="ats-review-card">
+                <div style={{ display: 'flex', gap: 3, marginBottom: 14 }}>
+                  {[0,1,2,3,4].map(j => (
+                    <svg key={j} aria-hidden="true" width="12" height="12" viewBox="0 0 24 24" fill={T.accent}>
+                      <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
+                    </svg>
+                  ))}
+                </div>
+                <p style={{ fontFamily: T.font, fontSize: 14, color: 'rgba(255,255,255,0.72)', lineHeight: 1.75, margin: '0 0 20px', fontStyle: 'italic' }}>
+                  "{t.text}"
+                </p>
+                <p style={{ fontFamily: T.font, fontWeight: 700, fontSize: 13, color: '#fff', margin: '0 0 3px' }}>{t.name}</p>
+                <p style={{ fontFamily: T.font, fontSize: 10, color: 'rgba(255,255,255,0.35)', letterSpacing: '0.12em', textTransform: 'uppercase', margin: 0 }}>{t.role}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+
       </section>
 
       {/* ── Veterans ──────────────────────────────────────────── */}
